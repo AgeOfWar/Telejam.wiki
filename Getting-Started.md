@@ -45,7 +45,7 @@ public class ExampleBot {
             }
         };
         botThread.getUpdateHandlers().add(handler);
-        thread.run();
+        botThread.run();
     }
 }
 ```
