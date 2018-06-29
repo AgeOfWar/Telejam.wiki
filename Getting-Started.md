@@ -1,51 +1,61 @@
+# Obtain a Bot Token
+In order to create your bot, you need to talk to @BotFather on Telegram and follow the instructions it gives to you. Once you've created a bot you'll receive your authorization token, it looks like `123456:ABC-DEF1234ghIkl-zyx57W2v1u123ew11`.
 # Add the library
-First you need to get the library and add it to your project.
+Now that you have the token you need to get the library and add it to your project.
 Import the library .jar with-dependencies direclty to your project, you can find it [here](https://github.com/AgeOfWar/Telejam/releases).
-# First bot
+# First Bot
 Now that we have the library, we can start to write the code.
-First of all, we need to create our Bot:
+First of all, we need to create a class that extends LongPollingBot:
 ```java
-Bot bot = new Bot(BOT_TOKEN);
+import me.palazzomichi.telegram.telejam.LongPollingBot;
+import me.palazzomichi.telegram.telejam.Bot;
+import me.palazzomichi.telegram.telejam.objects.Message;
+import static me.palazzomichi.telegram.telejam.json.Json.toJson;
+
+public class FirstBot extends LongPollingBot {
+  public FirstBot(Bot bot) {
+    super(bot);
+  }
+}
 ```
-Then we create a BotThread and start it to start receiving updates:
+To handle messages received from the bot you need to override the onMessage method (You can override other methods of LongPollingBot to handle different types of updates received from the bot):
 ```java
-BotThread botThread = new BotThread(bot);
-botThread.run();
+@Override
+public void onMessage(Message message) throws Throwable {
+  System.out.println("New message: " + toJson(message));
+  bot.sendMessage(message, new Text("Message received!"));
+}
 ```
-In order to handle updates, we need to add an UpdateHandler to the `botThread` update handlers (maybe you want perform this action before the `botThread` start):
+Now let's write the main!
 ```java
-UpdateHandler handler = new UpdateHandler() {
-    @Override
-    public void accept(Update update) {
-        System.out.println(update.toJson());
-    }
-};
-botThread.getUpdateHandlers().add(handler);
+public static void main(String[] args) throws IOException {
+  Bot bot = Bot.fromToken("<bot token>");
+  FirstBot firstBot = new FirstBot(bot);
+  firstBot.run();
+}
 ```
-There are several implementations of UpdateHandler that helps you to handle updates, as `UpdateAdapter` and `CommandExecutor`.\
 That's all, this is the result:
 ```java
-package test;
-
+import me.palazzomichi.telegram.telejam.LongPollingBot;
 import me.palazzomichi.telegram.telejam.Bot;
-import me.palazzomichi.telegram.telejam.BotThread;
-  
-import java.io.IOException;
+import me.palazzomichi.telegram.telejam.objects.Message;
+import static me.palazzomichi.telegram.telejam.json.Json.toJson;
 
-public class ExampleBot {
-    private static final String BOT_TOKEN = "<bot token>";
+public class FirstBot extends LongPollingBot {
+  public static void main(String[] args) throws IOException {
+    Bot bot = Bot.fromToken("<bot token>");
+    FirstBot firstBot = new FirstBot(bot);
+    firstBot.run();
+  }
 
-    public static void main(String... args) throws IOException {
-        Bot bot = new Bot(BOT_TOKEN);
-        BotThread botThread = new BotThread(bot);
-        UpdateHandler handler = new UpdateHandler() {
-            @Override
-            public void accept(Update update) {
-                System.out.println(update.toJson());
-            }
-        };
-        botThread.getUpdateHandlers().add(handler);
-        botThread.run();
-    }
+  public FirstBot(Bot bot) {
+    super(bot);
+  }
+
+  @Override
+  public void onMessage(Message message) throws Throwable {
+    System.out.println("New message: " + toJson(message));
+    bot.sendMessage(message, new Text("Message received!"));
+  }
 }
 ```
