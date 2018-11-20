@@ -38,5 +38,5 @@ public class HelloCommand implements CommandHandler {
   }
 }
 ```
-A new `HelloCommand` is registered in `events`, with the name "hello" and "helloworld".
+A new `HelloCommand` is registered in `events`, with names "hello" and "helloworld".
 Now when an user sends `/hello` or `/helloworld`, the bot will reply `Hello World!`!

@@ -5,7 +5,7 @@ Now that you have the token you need to get the library and add it to your proje
 Import the library .jar with-dependencies direclty to your project, you can find it [here](https://github.com/AgeOfWar/Telejam/releases).
 # First Bot
 Now that we have the library, we can start to write the code.
-First of all, we need to create a class that extends LongPollingBot:
+First of all, we need to create a class that extends `LongPollingBot`:
 ```java
 import io.github.ageofwar.telejam.LongPollingBot;
 import io.github.ageofwar.telejam.Bot;
@@ -16,7 +16,7 @@ public class MyFirstBot extends LongPollingBot {
   }
 }
 ```
-To handle updates received from the bot you need to register an event calling one of the register* method of the protected `events` field:
+To handle updates received from the bot you need to register an event calling one of the register methods of the `events` field of `LongPollingBot`:
 ```java
 public class MyFirstBot extends LongPollingBot {
   public MyFirstBot(Bot bot) {
