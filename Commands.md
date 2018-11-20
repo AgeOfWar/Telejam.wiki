@@ -1,4 +1,4 @@
-# CommandRegistry
+# Commands
 Commands in Telejam are events, too.
 
 Here there is an example:
