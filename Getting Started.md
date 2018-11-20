@@ -7,23 +7,57 @@ Import the library .jar with-dependencies direclty to your project, you can find
 Now that we have the library, we can start to write the code.
 First of all, we need to create a class that extends LongPollingBot:
 ```java
+import io.github.ageofwar.telejam.LongPollingBot;
+import io.github.ageofwar.telejam.Bot;
+
 public class MyFirstBot extends LongPollingBot {
   public MyFirstBot(Bot bot) {
     super(bot);
   }
 }
 ```
-To handle messages received from the bot you need to override the onMessage method (you can override other methods of LongPollingBot to handle different types of updates received from the bot):
+To handle updates received from the bot you need to register an event calling one of the register* method of the protected `events` field:
 ```java
-@Override
-public void onMessage(Message message) throws Throwable {
-  System.out.println("New message: " + toJson(message));
-  SendMessage sendMessage = new SendMessage()
-      .replyToMessage(message)
-      .text(Text.bold("Message received!"));
-  bot.execute(sendMessage);
+public class MyFirstBot extends LongPollingBot {
+  public MyFirstBot(Bot bot) {
+    super(bot);
+    events.registerTextMessageHandler(...);
+  }
 }
 ```
+In the example above we register an event that accepts a TextMessage.
+Now let's write the event! 
+```java
+import io.github.ageofwar.telejam.Bot;
+import io.github.ageofwar.telejam.messages.TextMessage;
+import io.github.ageofwar.telejam.messages.TextMessageHandler;
+
+public class MessageReceiver implements TextMessageHandler {
+  private final Bot bot;
+
+  public MessageReceiver(Bot bot) {
+    this.bot = bot;
+  }
+
+  @Override
+  public void onTextMessage(TextMessage message) throws Throwable {
+    SendMessage sendMessage = new SendMessage()
+        .replyToMessage(message)
+        .text(Text.bold("Message received!"));
+    bot.execute(sendMessage);
+  }
+}
+```
+```java
+public class MyFirstBot extends LongPollingBot {
+  public MyFirstBot(Bot bot) {
+    super(bot);
+    events.registerTextMessageHandler(new MessageReceiver(bot));
+  }
+}
+```
+When a text message is received the bot will reply "**Message received!**".
+
 > The bot will only receive messages from private chats,
 > commands and messages mentioning your bot directly.
 > Disable the privacy mode via [@BotFather](https://telegram.me/botfather) to receive all messages.
@@ -31,6 +65,8 @@ public void onMessage(Message message) throws Throwable {
 Now let's write the main!
 ```java
 public static void main(String[] args) throws IOException {
+  // It's preferable to store the token in a more
+  // secure way, in a config file for example.
   Bot bot = Bot.fromToken("<bot token>");
   MyFirstBot firstBot = new MyFirstBot(bot);
   firstBot.run();
@@ -38,20 +74,13 @@ public static void main(String[] args) throws IOException {
 ```
 That's all, this is the result:
 ```java
-package test;
-
-import me.palazzomichi.telegram.telejam.LongPollingBot;
-import me.palazzomichi.telegram.telejam.Bot;
-import me.palazzomichi.telegram.telejam.methods.SendMessage;
-import me.palazzomichi.telegram.telejam.objects.Message;
-import me.palazzomichi.telegram.telejam.text.Text;
-
-import java.io.IOException;
-
-import static me.palazzomichi.telegram.telejam.json.Json.toJson;
+import io.github.ageofwar.telejam.LongPollingBot;
+import io.github.ageofwar.telejam.Bot;
 
 public class MyFirstBot extends LongPollingBot {
   public static void main(String[] args) throws IOException {
+    // It's preferable to store the token in a more
+    // secure way, in a config file for example.
     Bot bot = Bot.fromToken("<bot token>");
     MyFirstBot firstBot = new MyFirstBot(bot);
     firstBot.run();
@@ -59,11 +88,24 @@ public class MyFirstBot extends LongPollingBot {
 
   public MyFirstBot(Bot bot) {
     super(bot);
+    events.registerTextMessageHandler(new MessageReceiver(bot));
+  }
+}
+```
+```java
+import io.github.ageofwar.telejam.Bot;
+import io.github.ageofwar.telejam.messages.TextMessage;
+import io.github.ageofwar.telejam.messages.TextMessageHandler;
+
+public class MessageReceiver implements TextMessageHandler {
+  private final Bot bot;
+
+  public MessageReceiver(Bot bot) {
+    this.bot = bot;
   }
 
   @Override
-  public void onMessage(Message message) throws Throwable {
-    System.out.println("New message: " + toJson(message));
+  public void onTextMessage(TextMessage message) throws Throwable {
     SendMessage sendMessage = new SendMessage()
         .replyToMessage(message)
         .text(Text.bold("Message received!"));
