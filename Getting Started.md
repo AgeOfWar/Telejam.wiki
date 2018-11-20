@@ -16,7 +16,7 @@ public class MyFirstBot extends LongPollingBot {
   }
 }
 ```
-To handle updates received from the bot you need to register an event calling one of the register methods of the `events` field of `LongPollingBot`:
+To handle updates received from the bot you need to register an event by calling one of the register methods of the `events` field of `LongPollingBot`:
 ```java
 public class MyFirstBot extends LongPollingBot {
   public MyFirstBot(Bot bot) {
