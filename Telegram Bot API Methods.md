@@ -1,11 +1,10 @@
 # Bot
-The `Bot` class works as a bridge to the Telegram Bot API
-and in particular the method `execute(TelegramMethod)` makes
-calls to its API methods.
+The `Bot` class works as a bridge to the [Telegram Bot API](https://core.telegram.org/bots/api).
+Particular attention should be put on `execute(TelegramMethod)` method since this handles the different API calls.
 You can find the list of all available `TelegramMethdod`s
 [here](https://ageofwar.github.io/Telejam/docs/io/github/ageofwar/telejam/methods/package-summary.html).
 
-Here some examples:
+Here are some examples:
 ```java
 Bot bot = Bot.fromToken(token);
 
