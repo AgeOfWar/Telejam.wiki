@@ -17,7 +17,7 @@ SendMessage sendMessage2 = new SendMessage()
     .replyToMessage(messageSent)
     .text("World!")
     .disableNotifications();
-bot.execute(sendMesssage2);
+bot.execute(sendMessage2);
 
 GetChat getChat = new GetChat()
     .chat(-123456789L);
