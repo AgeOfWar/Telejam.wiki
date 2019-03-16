@@ -3,6 +3,31 @@ In order to create your bot, you need to talk to [@BotFather](https://telegram.m
 # Add the library
 Now that you have the token you need to get the library and add it to your project.
 Import the library .jar with-dependencies direclty to your project, you can find it [here](https://github.com/AgeOfWar/Telejam/releases).
+You can also use maven or gradle:
+## Maven
+```xml
+<repository>
+  <id>jitpack.io</id>
+  <url>https://jitpack.io</url>
+</repository>
+
+<dependency> 
+  <groupId>io.github.ageofwar</groupId> 
+  <artifactId>telejam</artifactId>
+  <version>7.3</version>
+  <type>pom</type>
+</dependency>
+```
+## Gradle
+```groovy
+repositories {
+  jcenter()
+}
+
+dependencies {
+  compile 'io.github.ageofwar:telejam:7.3'
+}
+```
 # First Bot
 Now that we have the library, we can start to write the code.
 First of all, we need to create a class that extends `LongPollingBot`:
