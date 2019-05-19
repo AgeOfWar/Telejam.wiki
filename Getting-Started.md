@@ -25,7 +25,7 @@ repositories {
 }
 
 dependencies {
-  compile 'io.github.ageofwar:telejam:7.3'
+  compile 'io.github.ageofwar:telejam:7.6'
 }
 ```
 # First Bot
@@ -46,7 +46,7 @@ To handle updates received from the bot you need to register an event by calling
 public class MyFirstBot extends LongPollingBot {
   public MyFirstBot(Bot bot) {
     super(bot);
-    events.registerTextMessageHandler(...);
+    events.registerUpdateHandler(...);
   }
 }
 ```
@@ -77,7 +77,7 @@ public class MessageReceiver implements TextMessageHandler {
 public class MyFirstBot extends LongPollingBot {
   public MyFirstBot(Bot bot) {
     super(bot);
-    events.registerTextMessageHandler(new MessageReceiver(bot));
+    events.registerUpdateHandler(new MessageReceiver(bot));
   }
 }
 ```
@@ -113,7 +113,7 @@ public class MyFirstBot extends LongPollingBot {
 
   public MyFirstBot(Bot bot) {
     super(bot);
-    events.registerTextMessageHandler(new MessageReceiver(bot));
+    events.registerUpdateHandler(new MessageReceiver(bot));
   }
 }
 ```
