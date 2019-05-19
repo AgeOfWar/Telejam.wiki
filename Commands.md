@@ -9,8 +9,8 @@ import io.github.ageofwar.telejam.Bot;
 public class HelloBot extends LongPollingBot {
   public HelloBot(Bot bot) {
     super(bot);
-    events.registerCommandHandler(
-      new HelloCommand(bot).withName("hello", "helloworld")
+    events.registerCommand(
+      new HelloCommand(bot), "hello", "helloworld"
     );
   }
 }
