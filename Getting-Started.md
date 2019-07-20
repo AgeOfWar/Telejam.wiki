@@ -14,7 +14,7 @@ You can also use maven or gradle:
 <dependency> 
   <groupId>io.github.ageofwar</groupId> 
   <artifactId>telejam</artifactId>
-  <version>7.3</version>
+  <version>7.6</version>
   <type>pom</type>
 </dependency>
 ```
