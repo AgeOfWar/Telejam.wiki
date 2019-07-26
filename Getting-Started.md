@@ -12,20 +12,20 @@ You can also use maven or gradle:
 </repository>
 
 <dependency> 
-  <groupId>io.github.ageofwar</groupId> 
-  <artifactId>telejam</artifactId>
-  <version>7.7</version>
+  <groupId>com.github.AgeOfWar</groupId> 
+  <artifactId>Telejam</artifactId>
+  <version>v7.8</version>
   <type>pom</type>
 </dependency>
 ```
 ## Gradle
 ```groovy
 repositories {
-  jcenter()
+  maven { url 'https://jitpack.io' }
 }
 
 dependencies {
-  compile 'io.github.ageofwar:telejam:7.7'
+  compile 'com.github.AgeOfWar:Telejam:v7.8'
 }
 ```
 # First Bot
