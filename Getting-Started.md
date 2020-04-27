@@ -14,7 +14,7 @@ You can also use maven or gradle:
 <dependency> 
   <groupId>com.github.AgeOfWar</groupId> 
   <artifactId>Telejam</artifactId>
-  <version>v7.14</version>
+  <version>v7.15</version>
   <type>pom</type>
 </dependency>
 ```
@@ -25,7 +25,7 @@ repositories {
 }
 
 dependencies {
-  compile 'com.github.AgeOfWar:Telejam:v7.14'
+  compile 'com.github.AgeOfWar:Telejam:v7.15'
 }
 ```
 # First Bot
