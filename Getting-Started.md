@@ -15,7 +15,6 @@ You can also use maven or gradle:
   <groupId>com.github.AgeOfWar</groupId> 
   <artifactId>Telejam</artifactId>
   <version>v7.15</version>
-  <type>pom</type>
 </dependency>
 ```
 ## Gradle
